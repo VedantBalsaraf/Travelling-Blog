@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WanderLogs: My Travel Tales - Solo Travel Blog</title>
+    <meta name="description"
+        content="Join my solo travel adventures across India. Read personal stories from Leh Ladakh, Goa, and Kerala. Tips, gear, and inspiration for your next journey.">
+    <meta name="keywords"
+        content="travel blog, personal stories, India adventures, solo travel, Leh Ladakh, Goa, Kerala, trekking, backpacking">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://wanderlogs.com/">
+    <meta property="og:title" content="WanderLogs: My Travel Tales">
+    <meta property="og:description" content="Real stories from the road. Himalayan treks to coastal escapes.">
+    <meta property="og:image" content="https://loremflickr.com/1200/630/travel,india">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="WanderLogs: My Travel Tales">
+    <meta property="twitter:description" content="Real stories from the road. Himalayan treks to coastal escapes.">
+    <meta property="twitter:image" content="https://loremflickr.com/1200/630/travel,india">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --color-bg: #FAFAFA;
+            --color-text: #333333;
+            --color-primary: #2D5A3D;
+            /* Deep Green */
+            --color-secondary: #F4E4BC;
+            /* Warm Sand */
+            --color-accent: #FF6B35;
+            /* Sunset Orange */
+            --color-card-bg: #FFFFFF;
+            --color-footer-bg: #1A3C28;
+            --color-footer-text: #E0E0E0;
+
+            --font-body: 'Outfit', sans-serif;
+            --font-heading: 'Playfair Display', serif;
+
+            --spacing-unit: 1rem;
+            --container-width: 1200px;
+            --header-height: 80px;
+
+            --transition-speed: 0.3s;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--color-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--color-accent);
+        }
+
+        /* Selection */
+        ::selection {
+            background: var(--color-accent);
+            color: white;
+        }
+
+        /* Dark Mode Variables */
+        [data-theme="dark"] {
+            --color-bg: #121212;
+            --color-text: #E0E0E0;
+            --color-primary: #4A8C63;
+            --color-secondary: #2C2C2C;
+            --color-accent: #FF8c5A;
+            --color-card-bg: #1E1E1E;
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-speed);
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: var(--font-body);
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 var(--spacing-unit);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--color-accent);
+            margin: 0.5rem auto 0;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--color-text);
+            opacity: 0.8;
+            margin-bottom: 3rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: background-color var(--transition-speed);
+        }
+
+        [data-theme="dark"] header {
+            background-color: rgba(18, 18, 18, 0.95);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--color-accent);
+            transition: width var(--transition-speed);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--color-accent);
+        }
+
+        /* BB8 Toggle Styles */
+        .bb8-toggle {
+            margin-left: 1rem;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .bb8-toggle__checkbox {
+            display: none;
+        }
+
+        .bb8-toggle__container {
+            width: 70px;
+            height: 35px;
+            position: relative;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #FDB813 50%, #D4A017 100%);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            transition: background 0.4s ease;
+        }
+
+        [data-theme="dark"] .bb8-toggle__container {
+            background: linear-gradient(to bottom, #0F2027 0%, #203A43 50%, #2C5364 50%, #1A3A4A 100%);
+        }
+
+        .bb8-toggle__scenery {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+
+        .bb8-toggle__star {
+            position: absolute;
+            background: white;
+            width: 2px;
+            height: 2px;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        [data-theme="dark"] .bb8-toggle__star {
+            opacity: 1;
+        }
+
+        .bb8-toggle__star:nth-child(1) {
+            top: 5px;
+            left: 10px;
+        }
+
+        .bb8-toggle__star:nth-child(2) {
+            top: 8px;
+            left: 30px;
+        }
+
+        .bb8-toggle__star:nth-child(3) {
+            top: 12px;
+            left: 50px;
+        }
+
+        .bb8-toggle__star:nth-child(4) {
+            top: 6px;
+            left: 55px;
+        }
+
+        .bb8-toggle__star:nth-child(5) {
+            top: 10px;
+            left: 20px;
+        }
+
+        .bb8-toggle__star:nth-child(6) {
+            top: 14px;
+            left: 40px;
+        }
+
+        .bb8-toggle__star:nth-child(7) {
+            top: 4px;
+            left: 45px;
+        }
+
+        .bb8 {
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            transform: translateY(-50%);
+            transition: left 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        .bb8-toggle__checkbox:checked~.bb8-toggle__container .bb8 {
+            left: calc(100% - 30px);
+        }
+
+        .bb8__head-container {
+            position: relative;
+            width: 12px;
+            height: 8px;
+            margin: 0 auto 2px;
+        }
+
+        .bb8__head {
+            width: 12px;
+            height: 12px;
+            background: #E8E8E8;
+            border-radius: 50%;
+            position: absolute;
+            top: 0;
+            border: 1px solid #d4d4d4;
+            box-shadow: inset -2px -2px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .bb8__antenna {
+            position: absolute;
+            width: 1px;
+            height: 4px;
+            background: #888;
+            top: -3px;
+        }
+
+        .bb8__antenna:first-child {
+            left: 4px;
+        }
+
+        .bb8__antenna:last-child {
+            right: 4px;
+        }
+
+        .bb8__body {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(135deg, #F0F0F0 0%, #E0E0E0 50%, #D0D0D0 100%);
+            border-radius: 50%;
+            position: relative;
+            border: 2px solid #c4c4c4;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2), inset -3px -3px 5px rgba(0, 0, 0, 0.15);
+        }
+
+        .bb8__body::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #FF6B35;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border: 1px solid #d4551c;
+        }
+
+        .bb8__body::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 2px;
+            background: #888;
+            top: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--color-text);
+            background: none;
+        }
+
+        /* Gooey Navigation Styles */
+        .gooey-nav-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        nav li {
+            list-style: none;
+        }
+
+        nav li a {
+            display: block;
+            padding: 0.8rem 1.5rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+            z-index: 2;
+        }
+
+        .effect {
+            position: absolute;
+            pointer-events: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .effect.filter {
+            filter: url(#goo);
+            background: var(--color-accent);
+            border-radius: 25px;
+            z-index: 1;
+        }
+
+        .effect.text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            z-index: 1;
+            opacity: 0;
+        }
+
+        .effect.text.active {
+            animation: textPulse 0.6s ease-out;
+        }
+
+        @keyframes textPulse {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            left: 50%;
+            top: 50%;
+            margin: -5px 0 0 -5px;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .effect.active .particle {
+            animation: particleAnimation var(--time, 1200ms) ease-out forwards;
+        }
+
+        @keyframes particleAnimation {
+            0% {
+                transform: translate(var(--start-x, 0), var(--start-y, 0)) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 1;
+            }
+
+            90% {
+                opacity: 0.5;
+            }
+
+            100% {
+                transform: translate(var(--end-x, 0), var(--end-y, 0)) scale(var(--scale, 1)) rotate(var(--rotate, 0deg));
+                opacity: 0;
+            }
+        }
+
+        .particle .point {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: var(--color, var(--color-accent));
+        }
+
+        :root {
+            --color-1: #FF6B35;
+            --color-2: #FFA07A;
+            --color-3: #FF8C42;
+            --color-4: #FF7F50;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            overflow: hidden;
+            padding: 0;
+            margin-top: 0;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            transition: opacity 1s ease-in-out;
+            z-index: -1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 0;
+        }
+
+        .hero-content {
+            z-index: 1;
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background-color: var(--color-accent);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform var(--transition-speed), background-color var(--transition-speed);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            background-color: #e55a2b;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img-container {
+            position: relative;
+        }
+
+        .about-img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-md);
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .about-blob {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: 100px;
+            height: 100px;
+            background-color: var(--color-secondary);
+            z-index: -1;
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+        }
+
+        .fun-facts {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .fact-item {
+            text-align: center;
+        }
+
+        .fact-icon {
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Stories Section */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .story-card {
+            background-color: var(--color-card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .story-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .story-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .story-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1rem;
+        }
+
+        .story-excerpt {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-text);
+            opacity: 0.9;
+            flex-grow: 1;
+        }
+
+        .story-highlights {
+            list-style-type: none;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--color-text);
+            opacity: 0.8;
+        }
+
+        .story-highlights li {
+            position: relative;
+            padding-left: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .story-highlights li::before {
+            content: '•';
+            color: var(--color-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .read-more-btn {
+            background-color: transparent;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            align-self: flex-start;
+            transition: all var(--transition-speed);
+        }
+
+        .read-more-btn:hover {
+            background-color: var(--color-primary);
+            color: white;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            column-count: 3;
+            column-gap: 1.5rem;
+        }
+
+        .gallery-item {
+            margin-bottom: 1.5rem;
+            break-inside: avoid;
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: zoom-in;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Tips Section */
+        .tips-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .tip-card {
+            background-color: var(--color-secondary);
+            color: #333;
+            padding: 2rem;
+            border-radius: 15px;
+            flex: 1 1 300px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .tip-card {
+            background-color: #2C2C2C;
+            color: #E0E0E0;
+        }
+
+        .tip-number {
+            font-size: 4rem;
+            font-family: var(--font-heading);
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            opacity: 0.1;
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-footer-bg);
+            color: var(--color-footer-text);
+            padding: 4rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: var(--color-footer-text);
+            transition: color var(--transition-speed);
+        }
+
+        .social-icon:hover {
+            color: var(--color-accent);
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .newsletter-input {
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: none;
+            width: 250px;
+        }
+
+        .newsletter-btn {
+            padding: 0.8rem 1.5rem;
+            background-color: var(--color-accent);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+        }
+
+        .back-to-top {
+            margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.1);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: background var(--transition-speed);
+        }
+
+        .back-to-top:hover {
+            background: var(--color-accent);
+        }
+
+        /* FAB - Floating Action Button */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 900;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .fab {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            cursor: pointer;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .fab-sub {
+            width: 40px;
+            height: 40px;
+            background-color: var(--color-primary);
+            font-size: 1rem;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .fab-container:hover .fab-sub {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Prevent initial flash */
+        body:not(.js-loaded) .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typing Cursor */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* 3D Card Tilt Base */
+        .story-card {
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .story-content,
+        .story-img {
+            transform: translateZ(0);
+            transition: transform 0.1s ease-out;
+            /* Smooth follow */
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 2rem;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--color-card-bg);
+            width: 100%;
+            max-width: 800px;
+            border-radius: 20px;
+            padding: 0;
+            position: relative;
+            margin: 2rem auto;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.open .modal-content {
+            transform: translateY(0);
+        }
+
+        .close-modal {
+            position: sticky;
+            top: 20px;
+            left: 20px;
+            /* actually right but sticking to container logic */
+            float: right;
+            margin: 1rem;
+            background: rgba(0, 0, 0, 0.5);
+            color: white;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+            cursor: pointer;
+        }
+
+        .modal-hero {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 20px 20px 0 0;
+        }
+
+        .modal-body {
+            padding: 2.5rem;
+        }
+
+        .modal-body h2 {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .lessons-learned {
+            background-color: var(--color-secondary);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        [data-theme="dark"] .lessons-learned {
+            background-color: #333;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 5px;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .gallery-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background-color: var(--color-card-bg);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+                transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .nav-links.active {
+                right: 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-img {
+                height: 300px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery-grid {
+                column-count: 1;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .fun-facts {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SVG Goo Filter -->
+    <svg style="position: absolute; width: 0; height: 0;" xmlns="http://www.w3.org/2000/svg" version="1.1">
+        <defs>
+            <filter id="goo">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9"
+                    result="goo" />
+                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Header -->
+    <header>
+        <nav class="container gooey-nav-container">
+            <div class="logo">
+                <i class="fas fa-hiking"></i> WanderLogs
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Home</a></li>
+                <li><a href="#stories" class="nav-link">Stories</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <span class="effect filter" id="gooey-effect"></span>
+            <span class="effect text" id="gooey-text"></span>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <label class="bb8-toggle" aria-label="Toggle Dark Mode">
+                    <input class="bb8-toggle__checkbox" type="checkbox" id="theme-checkbox">
+                    <div class="bb8-toggle__container">
+                        <div class="bb8-toggle__scenery">
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                            <div class="bb8-toggle__star"></div>
+                        </div>
+                        <div class="bb8">
+                            <div class="bb8__head-container">
+                                <div class="bb8__antenna"></div>
+                                <div class="bb8__antenna"></div>
+                                <div class="bb8__head"></div>
+                            </div>
+                            <div class="bb8__body"></div>
+                        </div>
+                    </div>
+                </label>
+                <button class="hamburger" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-bg"
+            style="background-image: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=1920');">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title"><span id="typing-text"></span><span class="typing-cursor"></span></h1>
+            <p class="hero-subtitle">From Himalayan treks to coastal escapes—real stories from the road.</p>
+            <a href="#stories" class="cta-btn">Explore Stories</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="container reveal">
+        <h2 class="section-title">About Me</h2>
+        <div class="about-grid">
+            <div class="about-img-container">
+                <div class="about-blob"></div>
+                <img src="https://images.unsplash.com/photo-1501555088652-021faa106b9b?auto=format&fit=crop&q=80&w=800"
+                    alt="Traveler Portrait" class="about-img">
+            </div>
+            <div>
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    Hi, I'm a CS student from Nagpur chasing adventures between code and mountains. I believe that the
+                    best stories are found when you get lost. Follow my raw, unfiltered trip stories as I explore India
+                    one backpack at a time.
+                </p>
+                <div class="fun-facts">
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <p>50+ Cities</p>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-hiking"></i></div>
+                        <p>Fav Gear: Backpack</p>
+                    </div>
+                    <div class="fact-item">
+                        <div class="fact-icon"><i class="fas fa-wifi"></i></div>
+                        <p>Pack Extra Data</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stories Section -->
+    <section id="stories" class="container reveal">
+        <h2 class="section-title">Travel Tales</h2>
+        <p class="section-subtitle">Highlights from my recent adventures</p>
+
+        <div class="stories-grid">
+            <!-- Story 1 -->
+            <article class="story-card" data-story="1">
+                <img src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&q=80&w=800"
+                    alt="Leh Ladakh" class="story-img">
+                <div class="story-content">
+                    <h3 class="story-title">Epic Leh Ladakh Road Trip</h3>
+                    <p class="story-excerpt">Riding through the highest motorable roads in the world was a test of will
+                        and machine. The landscape changed from green valleys to barren moonscapes in hours...</p>
+                    <ul class="story-highlights">
+                        <li>Rode through 4 passes over 16k ft</li>
+                        <li>Camped under starry skies near Pangong</li>
+                        <li>Budget: ₹25k for 7 days</li>
+                    </ul>
+                    <button class="read-more-btn">Read More</button>
+                </div>
+            </article>
+
+            <!-- Story 2 -->
+            <article class="story-card" data-story="2">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80&w=800"
+                    alt="Goa Monsoon" class="story-img">
+                <div class="story-content">
+                    <h3 class="story-title">Goa Monsoon Escape</h3>
+                    <p class="story-excerpt">Forget the parties. Monsoon in Goa is about lush greenery, empty South Goa
+                        beaches, and the smell of wet earth. I found a hidden waterfall that wasn't on maps...</p>
+                    <ul class="story-highlights">
+                        <li>Discovered hidden butterfly beach</li>
+                        <li>Best fish thali in Panjim</li>
+                        <li>Scooter rentals: ₹300/day</li>
+                    </ul>
+                    <button class="read-more-btn">Read More</button>
+                </div>
+            </article>
+
+            <!-- Story 3 -->
+            <article class="story-card" data-story="3">
+                <img src="https://images.unsplash.com/photo-1593693397690-362cb9666c74?auto=format&fit=crop&q=80&w=800"
+                    alt="Kerala Houseboat" class="story-img">
+                <div class="story-content">
+                    <h3 class="story-title">Kerala Houseboat Odyssey</h3>
+                    <p class="story-excerpt">Drifting through the silent backwaters of Alleppey felt like pausing time.
+                        The food was spicy, the people warm, and the sunsets absolutely unreal...</p>
+                    <ul class="story-highlights">
+                        <li>Stayed on a traditional Kettuvallam</li>
+                        <li>Tried toddy and karimeen fry</li>
+                        <li>Tranquility level: 100%</li>
+                    </ul>
+                    <button class="read-more-btn">Read More</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="container reveal">
+        <h2 class="section-title">Visual Diary</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 1"></div>
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 2"></div>
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 3"></div>
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 4"></div>
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 5"></div>
+            <div class="gallery-item"><img
+                    src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&q=80&w=600"
+                    alt="Travel Photo 6"></div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section id="tips" class="container reveal">
+        <h2 class="section-title">Tips & Hacks</h2>
+        <div class="tips-container">
+            <div class="tip-card">
+                <span class="tip-number">01</span>
+                <h3>Budget Flights</h3>
+                <p>Always book flights 3 weeks in advance on Tue/Wed nights for the best rates in India. Use Incognito
+                    mode!</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-number">02</span>
+                <h3>Hydration Hack</h3>
+                <p>Carry a reusable LifeStraw bottle. Save money on bottled water and save the mountains from plastic.
+                </p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-number">03</span>
+                <h3>Local Connect</h3>
+                <p>Don't just stay in hotels. Try homestays. The best food and stories come from local hosts, not room
+                    service.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container footer-content">
+            <h2>Let's Connect</h2>
+            <div class="social-icons">
+                <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+
+            <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed! (Demo only)');">
+                <input type="email" placeholder="Your email for new stories..." class="newsletter-input" required>
+                <button type="submit" class="newsletter-btn">Subscribe</button>
+            </form>
+
+            <p>&copy; 2026 WanderLogs | Built with ❤️ for fellow travelers</p>
+
+            <a href="#hero" class="back-to-top" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></a>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img src="" alt="" class="modal-hero">
+            <div class="modal-body">
+                <h2 class="modal-title"></h2>
+                <div class="modal-text"></div>
+                <div class="lessons-learned">
+                    <h3>💡 Lessons Learned</h3>
+                    <ul class="modal-lessons"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img src="" alt="Fullscreen View">
+    </div>
+
+    <!-- FAB -->
+    <div class="fab-container">
+        <a href="#hero" class="fab fab-sub" aria-label="Top"><i class="fas fa-arrow-up"></i></a>
+        <div class="fab" id="main-fab"><i class="fas fa-plus"></i></div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Data for Stories
+        const storiesData = {
+            1: {
+                title: "Epic Leh Ladakh Road Trip",
+                image: "https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&q=80&w=1200",
+                content: `
+                    <p>It started with a roar of the engine and a prayer. June 2025. The plan was simple: ride from Manali to Leh, cover the Nubra Valley, and return via Srinagar. But the Himalayas have their own plans.</p>
+                    <p>The first challenge was infinite dust at Rohtang. Then came the cold desert of keylong. By the time we hit Baralacha La pass, the air was thin, and my breath was shorter than my patience. But looking around at the snow-capped giants, I felt infinite.</p>
+                    <p>🏔️ <strong>High Point:</strong> Khardung La at 17,982 ft. A cup of Maggi there tastes better than a Michelin star meal. Trust me.</p>
+                    <p>We camped near Pangong Tso. The water changes colors—blue, turquoise, indigo. At night, the Milky Way was so clear I felt I could touch it.</p>
+                    <blockquote>"The pass was steeper than my toughest algorithms, but the view was worth every gasp."</blockquote>
+                `,
+                lessons: [
+                    "Acclimatize for at least 24 hours in Leh. AMS is real.",
+                    "Layer up! It's burning sun at noon and freezing wind at 4 PM.",
+                    "Carry extra fuel in jerry cans; pumps are rare."
+                ]
+            },
+            2: {
+                title: "Monsoon Magic in Goa",
+                image: "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&q=80&w=1200",
+                content: `
+                    <p>Everyone goes to Goa in December. I went in July. The rain lashes down like fury, but the green that follows is blindingly beautiful.</p>
+                    <p>I rented a scooter and rode South. No traffic, no loud parties. Just me, the wet tarmac, and palm trees swaying in the wind. I stumbled upon a small village eatery where a grandmother cooked me the spiciest fish curry of my life.</p>
+                    <p>🏖️ <strong>Secret Spot:</strong> Galgibaga Beach. It's a turtle nesting site, pristine and empty.</p>
+                    <p>Sitting on the verandah of my Portuguese-style homestay, watching the rain pour while sipping chai, I realized this was the real Goa.</p>
+                `,
+                lessons: [
+                    "Carry a good raincoat/poncho, umbrellas are useless in wind.",
+                    "Be careful swimming; the sea is rough in monsoons.",
+                    "Bargain hard for scooter rentals."
+                ]
+            },
+            3: {
+                title: "Kerala Houseboat Odyssey",
+                image: "https://images.unsplash.com/photo-1593693397690-362cb9666c74?auto=format&fit=crop&q=80&w=1200",
+                content: `
+                    <p>God's Own Country lives up to the hype. I boarded a traditional houseboat (Kettuvallam) in Alleppey. It’s a floating hotel made of wood and bamboo.</p>
+                    <p>The pace of life slows down to the speed of the boat. You watch village life unfold on the banks—kids going to school on canoes, fishermen casting nets. The silence is profound.</p>
+                    <p>🍛 <strong>Food Coma:</strong> Karimeen Pollichathu (Pearl Spot fish marinated and wrapped in banana leaf) is a must-try.</p>
+                    <p>Sunset on the backwaters paints the sky in purples and oranges. I've never felt more at peace.</p>
+                `,
+                lessons: [
+                    "Book houseboats in advance during peak season.",
+                    "Carry mosquito repellent for the evenings.",
+                    "Try the local toddy (coconut palm wine) if you're adventurous!"
+                ]
+            }
+        };
+
+        // Hero Background Carousel
+        const heroImages = [
+            "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&q=80&w=1920", // Mountains
+            "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&q=80&w=1920", // Beach
+            "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&q=80&w=1920"  // City
+        ];
+        let currentHeroIndex = 0;
+        const heroBg = document.querySelector('.hero-bg');
+
+        function rotateHero() {
+            currentHeroIndex = (currentHeroIndex + 1) % heroImages.length;
+            heroBg.style.opacity = '0';
+            setTimeout(() => {
+                heroBg.style.backgroundImage = `url('${heroImages[currentHeroIndex]}')`;
+                heroBg.style.opacity = '1';
+            }, 1000);
+        }
+        setInterval(rotateHero, 5000);
+
+        // Mobile Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-link');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Active Link Highlighting on Scroll
+        window.addEventListener('scroll', () => {
+            let current = '';
+            document.querySelectorAll('section').forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+            links.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // BB8 Theme Toggle
+        const themeCheckbox = document.getElementById('theme-checkbox');
+
+        // Load saved theme from localStorage
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        document.body.setAttribute('data-theme', savedTheme);
+        themeCheckbox.checked = (savedTheme === 'dark');
+
+        themeCheckbox.addEventListener('change', () => {
+            const newTheme = themeCheckbox.checked ? 'dark' : 'light';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Gooey Navigation with Particle Effects
+        const gooeyContainer = document.querySelector('.gooey-nav-container');
+        const gooeyNavLinks = document.querySelectorAll('.nav-links .nav-link');
+        const gooeyEffect = document.getElementById('gooey-effect');
+        const gooeyText = document.getElementById('gooey-text');
+        let currentActiveIndex = 0;
+
+        const particleCount = 15;
+        const particleDistances = [90, 10];
+        const particleR = 100;
+        const animationTime = 600;
+        const timeVariance = 300;
+        const colors = [1, 2, 3, 1, 2, 3, 1, 4];
+
+        const noise = (n = 1) => n / 2 - Math.random() * n;
+
+        const getXY = (distance, pointIndex, totalPoints) => {
+            const angle = ((360 + noise(8)) / totalPoints) * pointIndex * (Math.PI / 180);
+            return [distance * Math.cos(angle), distance * Math.sin(angle)];
+        };
+
+        const createParticle = (i, t, d, r) => {
+            let rotate = noise(r / 10);
+            return {
+                start: getXY(d[0], particleCount - i, particleCount),
+                end: getXY(d[1] + noise(7), particleCount - i, particleCount),
+                time: t,
+                scale: 1 + noise(0.2),
+                color: colors[Math.floor(Math.random() * colors.length)],
+                rotate: rotate > 0 ? (rotate + r / 20) * 10 : (rotate - r / 20) * 10
+            };
+        };
+
+        const makeParticles = element => {
+            const d = particleDistances;
+            const r = particleR;
+            const bubbleTime = animationTime * 2 + timeVariance;
+            element.style.setProperty('--time', `${bubbleTime}ms`);
+
+            for (let i = 0; i < particleCount; i++) {
+                const t = animationTime * 2 + noise(timeVariance * 2);
+                const p = createParticle(i, t, d, r);
+                element.classList.remove('active');
+
+                setTimeout(() => {
+                    const particle = document.createElement('span');
+                    const point = document.createElement('span');
+                    particle.classList.add('particle');
+                    particle.style.setProperty('--start-x', `${p.start[0]}px`);
+                    particle.style.setProperty('--start-y', `${p.start[1]}px`);
+                    particle.style.setProperty('--end-x', `${p.end[0]}px`);
+                    particle.style.setProperty('--end-y', `${p.end[1]}px`);
+                    particle.style.setProperty('--time', `${p.time}ms`);
+                    particle.style.setProperty('--scale', `${p.scale}`);
+                    particle.style.setProperty('--color', `var(--color-${p.color}, var(--color-accent))`);
+                    particle.style.setProperty('--rotate', `${p.rotate}deg`);
+
+                    point.classList.add('point');
+                    particle.appendChild(point);
+                    element.appendChild(particle);
+
+                    requestAnimationFrame(() => {
+                        element.classList.add('active');
+                    });
+
+                    setTimeout(() => {
+                        try {
+                            element.removeChild(particle);
+                        } catch (e) {
+                            // Particle already removed
+                        }
+                    }, t);
+                }, 30);
+            }
+        };
+
+        const updateEffectPosition = element => {
+            if (!gooeyContainer || !gooeyEffect || !gooeyText) return;
+            const containerRect = gooeyContainer.getBoundingClientRect();
+            const pos = element.parentElement.getBoundingClientRect();
+
+            const styles = {
+                left: `${pos.x - containerRect.x}px`,
+                top: `${pos.y - containerRect.y}px`,
+                width: `${pos.width}px`,
+                height: `${pos.height}px`
+            };
+
+            Object.assign(gooeyEffect.style, styles);
+            Object.assign(gooeyText.style, styles);
+            gooeyText.innerText = element.innerText;
+        };
+
+        // Initialize gooey nav on first link
+        if (gooeyNavLinks.length > 0) {
+            updateEffectPosition(gooeyNavLinks[0]);
+            gooeyText.classList.add('active');
+        }
+
+        // Add click handlers to nav links
+        gooeyNavLinks.forEach((link, index) => {
+            link.addEventListener('click', (e) => {
+                if (currentActiveIndex === index) return;
+
+                currentActiveIndex = index;
+                updateEffectPosition(link);
+
+                // Clear existing particles
+                const particles = gooeyEffect.querySelectorAll('.particle');
+                particles.forEach(p => gooeyEffect.removeChild(p));
+
+                // Animate text
+                gooeyText.classList.remove('active');
+                void gooeyText.offsetWidth; // Force reflow
+                gooeyText.classList.add('active');
+
+                // Generate particles
+                makeParticles(gooeyEffect);
+            });
+        });
+
+        // Story Modal Logic
+        const modal = document.getElementById('modal-container');
+        const closeModal = document.querySelector('.close-modal');
+        const storyCards = document.querySelectorAll('.story-card');
+
+        // Elements inside modal
+        const mTitle = modal.querySelector('.modal-title');
+        const mImg = modal.querySelector('.modal-hero');
+        const mText = modal.querySelector('.modal-text');
+        const mLessons = modal.querySelector('.modal-lessons');
+
+        storyCards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                // Determine story ID
+                const id = card.getAttribute('data-story');
+                const data = storiesData[id];
+
+                if (data) {
+                    mTitle.textContent = data.title;
+                    mImg.src = data.image;
+                    mText.innerHTML = data.content;
+
+                    // Populate lessons
+                    mLessons.innerHTML = '';
+                    data.lessons.forEach(lesson => {
+                        const li = document.createElement('li');
+                        li.textContent = lesson;
+                        mLessons.appendChild(li);
+                    });
+
+                    modal.classList.add('open');
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('open');
+            document.body.style.overflow = 'auto';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = lightbox.querySelector('img');
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+
+        galleryItems.forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+            });
+        });
+
+        lightbox.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+
+        // --- Creative Features Implementation ---
+
+        // Mark body as JS loaded to enable animations
+        document.body.classList.add('js-loaded');
+
+        // 1. Parallax Hero Effect
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            if (scrollY < window.innerHeight) {
+                // Move bg slower than scroll (0.5 speed)
+                heroBg.style.transform = `translateY(${scrollY * 0.5}px)`;
+                // Text fades out
+                document.querySelector('.hero-content').style.opacity = 1 - scrollY / 700;
+            }
+        });
+
+        // 2. Scroll Reveal Animations
+        const revealElements = document.querySelectorAll('.reveal');
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target); // Stop observing once revealed
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: "0px 0px -80px 0px"
+        });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Immediately show elements already in viewport
+        setTimeout(() => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.classList.add('active');
+                }
+            });
+        }, 100);
+
+        // 3. Typing Effect
+        const textToType = "Three Unforgettable Journeys";
+        const typingElement = document.getElementById('typing-text');
+        const typingDelay = 100;
+        let charIndex = 0;
+
+        function typeText() {
+            if (charIndex < textToType.length) {
+                typingElement.textContent += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeText, typingDelay);
+            } else {
+                // Remove blinking cursor after typing (optional)
+                // document.querySelector('.typing-cursor').style.display = 'none';
+            }
+        }
+
+        // Start typing after a slight delay
+        setTimeout(typeText, 1000); // Wait for background fade-in
+
+        // 4. 3D Tilt Effect for Stories
+        storyCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -10; // Max 10deg rotation
+                const rotateY = ((x - centerX) / centerX) * 10;
+
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+            });
+        });
+
+        // FAB Logic
+        const mainFab = document.getElementById('main-fab');
+        const fabContainer = document.querySelector('.fab-container');
+
+        mainFab.addEventListener('click', () => {
+            // Simple interaction, maybe toggle a menu or just scroll to subscribe
+            document.querySelector('#contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+    </script>
+</body>
+
+</html>
